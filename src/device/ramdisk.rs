@@ -3,16 +3,16 @@ use crate::device::{BlockDevice, BlockId};
 use crate::FsError;
 
 pub struct RamDisk {
-    block_size: usize,
     total_blocks: usize,
+    block_size: usize,
     data: RwLock<Vec<u8>>,
 }
 
 impl RamDisk {
     pub fn new(total_blocks: usize, block_size: usize) -> Self {
         Self {
-            block_size,
             total_blocks,
+            block_size,
             data: RwLock::new(vec![0u8; total_blocks * block_size]),
         }
     }

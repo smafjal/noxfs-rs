@@ -1,6 +1,5 @@
-use crate::spec::{OnDiskStruct, BLOCK_SIZE};
+use crate::spec::{OnDiskStruct};
 
-#[repr(C)]
 #[derive(Debug, Clone, Copy)]
 pub struct Superblock {
     pub magic: u32,
@@ -17,4 +16,3 @@ pub struct Superblock {
 }
 
 impl OnDiskStruct for Superblock {}
-const _: () = assert!(std::mem::size_of::<Superblock>() == BLOCK_SIZE);

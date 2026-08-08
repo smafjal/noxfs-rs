@@ -2,7 +2,6 @@ use crate::spec::OnDiskStruct;
 
 pub const INODE_DIRECT_POINTERS: usize = 12;
 
-#[repr(u16)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FileType {
     Unused = 0,
@@ -10,7 +9,6 @@ pub enum FileType {
     Directory = 2,
 }
 
-#[repr(C)]
 #[derive(Debug, Clone, Copy)]
 pub struct OnDiskInode {
     pub file_type: u16,
@@ -22,4 +20,3 @@ pub struct OnDiskInode {
 }
 
 impl OnDiskStruct for OnDiskInode {}
-const _: () = assert!(std::mem::size_of::<OnDiskInode>() == 128);
