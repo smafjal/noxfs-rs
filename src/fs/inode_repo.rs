@@ -6,6 +6,7 @@ use crate::fs::vfs::InodeId;
 use crate::spec::inode::OnDiskInode;
 use crate::spec::superblock::Superblock;
 use crate::spec::{OnDiskStruct, BLOCK_SIZE};
+use crate::device::BlockId;
 
 pub struct InodeRepository {
     device: Arc<dyn BlockDevice>,
@@ -48,7 +49,7 @@ impl InodeRepository {
     pub fn allocate(&self) -> Result<InodeId, FsError> {
         let idx = BitmapAllocator::alloc(
             self.device.as_ref(),
-            crate::device::BlockId(self.sb.inode_bitmap_block),
+            BlockId(self.sb.inode_bitmap_block),
             self.sb.total_inodes,
         )?;
         Ok(InodeId(idx))
