@@ -1,6 +1,6 @@
-use std::sync::RwLock;
-use crate::device::{BlockDevice, BlockId};
 use crate::FsError;
+use crate::device::{BlockDevice, BlockId};
+use std::sync::RwLock;
 
 pub struct RamDisk {
     total_blocks: usize,
@@ -17,7 +17,6 @@ impl RamDisk {
         }
     }
 }
-
 impl BlockDevice for RamDisk {
     fn block_size(&self) -> usize {
         self.block_size

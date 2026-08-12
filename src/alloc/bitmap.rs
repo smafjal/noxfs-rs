@@ -5,7 +5,11 @@ use crate::spec::BLOCK_SIZE;
 pub struct BitmapAllocator;
 
 impl BitmapAllocator {
-    pub fn alloc(device: &dyn BlockDevice, bitmap_block: BlockId, max_bits: u32) -> Result<u32, FsError> {
+    pub fn alloc(
+        device: &dyn BlockDevice,
+        bitmap_block: BlockId,
+        max_bits: u32,
+    ) -> Result<u32, FsError> {
         let mut buf = [0u8; BLOCK_SIZE];
         device.read_block(bitmap_block, &mut buf)?;
 
@@ -27,7 +31,11 @@ impl BitmapAllocator {
         Err(FsError::NoFreeBlocks)
     }
 
-    pub fn free(device: &dyn BlockDevice, bitmap_block: BlockId, index: u32) -> Result<(), FsError> {
+    pub fn free(
+        device: &dyn BlockDevice,
+        bitmap_block: BlockId,
+        index: u32,
+    ) -> Result<(), FsError> {
         let mut buf = [0u8; BLOCK_SIZE];
         device.read_block(bitmap_block, &mut buf)?;
 

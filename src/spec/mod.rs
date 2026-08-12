@@ -1,6 +1,6 @@
-pub mod superblock;
-pub mod inode;
 pub mod dirent;
+pub mod inode;
+pub mod superblock;
 
 pub const BLOCK_SIZE: usize = 4096;
 pub const FS_MAGIC: u32 = 0x52555354;

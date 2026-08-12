@@ -1,11 +1,11 @@
-use std::sync::Arc;
 use crate::device::{BlockDevice, BlockId};
 use crate::error::FsError;
 use crate::fs::inode_repo::InodeRepository;
 use crate::fs::vfs::InodeId;
-use crate::spec::dirent::{DirEntry, DIRENTS_PER_BLOCK, MAX_FILENAME_LEN};
+use crate::spec::dirent::{DIRENTS_PER_BLOCK, DirEntry, MAX_FILENAME_LEN};
 use crate::spec::inode::FileType;
-use crate::spec::{OnDiskStruct, BLOCK_SIZE};
+use crate::spec::{BLOCK_SIZE, OnDiskStruct};
+use std::sync::Arc;
 
 pub struct DirectoryManager {
     device: Arc<dyn BlockDevice>,
@@ -20,7 +20,8 @@ impl DirectoryManager {
     pub fn lookup(&self, parent: InodeId, name: &str) -> Result<InodeId, FsError> {
         let parent_inode = self.inodes.read(parent)?;
         let mut block_buf = [0u8; BLOCK_SIZE];
-        self.device.read_block(BlockId(parent_inode.direct_blocks[0]), &mut block_buf)?;
+        self.device
+            .read_block(BlockId(parent_inode.direct_blocks[0]), &mut block_buf)?;
 
         for i in 0..DIRENTS_PER_BLOCK {
             let offset = i * std::mem::size_of::<DirEntry>();
@@ -36,7 +37,13 @@ impl DirectoryManager {
         Err(FsError::NotFound)
     }
 
-    pub fn add_entry(&self, parent: InodeId, child_id: InodeId, name: &str, file_type: FileType) -> Result<(), FsError> {
+    pub fn add_entry(
+        &self,
+        parent: InodeId,
+        child_id: InodeId,
+        name: &str,
+        file_type: FileType,
+    ) -> Result<(), FsError> {
         let parent_inode = self.inodes.read(parent)?;
         let parent_block = BlockId(parent_inode.direct_blocks[0]);
 
@@ -57,7 +64,8 @@ impl DirectoryManager {
                     name: name_bytes,
                 };
 
-                block_buf[offset..offset + std::mem::size_of::<DirEntry>()].copy_from_slice(new_entry.as_bytes());
+                block_buf[offset..offset + std::mem::size_of::<DirEntry>()]
+                    .copy_from_slice(new_entry.as_bytes());
                 return self.device.write_block(parent_block, &block_buf);
             }
         }

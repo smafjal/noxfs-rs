@@ -1,12 +1,12 @@
-use std::sync::Arc;
 use crate::alloc::bitmap::BitmapAllocator;
 use crate::device::BlockDevice;
+use crate::device::BlockId;
 use crate::error::FsError;
 use crate::fs::vfs::InodeId;
 use crate::spec::inode::OnDiskInode;
 use crate::spec::superblock::Superblock;
-use crate::spec::{OnDiskStruct, BLOCK_SIZE};
-use crate::device::BlockId;
+use crate::spec::{BLOCK_SIZE, OnDiskStruct};
+use std::sync::Arc;
 
 pub struct InodeRepository {
     device: Arc<dyn BlockDevice>,

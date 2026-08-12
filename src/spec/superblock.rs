@@ -1,4 +1,4 @@
-use crate::spec::{OnDiskStruct};
+use crate::spec::OnDiskStruct;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Superblock {

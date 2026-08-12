@@ -1,10 +1,5 @@
+use noxfs_rs::{device::ramdisk::RamDisk, error::FsError, fs::vfs::FileSystem, spec::BLOCK_SIZE};
 use std::sync::Arc;
-use filesys_rs::{
-    device::ramdisk::RamDisk,
-    error::FsError,
-    fs::vfs::FileSystem,
-    spec::BLOCK_SIZE,
-};
 
 #[test]
 fn test_end_to_end_filesystem_flow() {
